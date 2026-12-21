@@ -1,0 +1,25 @@
+Catalog Edit Check | Free edition license 1.0
+Copyright 2026 KeepsakeShuffle. All rights reserved except as granted below.
+
+You may download, install, copy, back up, run and privately modify this free
+edition for personal or internal business use, including on private runners
+and via agents under your control. Each input may contain up to 100 data
+rows per file per check. Keep that limit and these notices in your copies.
+You may use the tool in authorized client work and share the resulting
+reports. Your inputs and reports remain yours or their respective owners'.
+
+GitHub and its users may host, view, use, display, perform, reproduce and
+fork this edition through GitHub as provided by GitHub's terms. Public
+skill directories, scanners and installation tools may retrieve, cache,
+index, display and deliver this free edition with these terms intact for
+discovery, review and installation. Other software redistribution, resale,
+sublicensing, removing the row limit, operating the utility as a hosted
+service or providing public API access to it are outside this license.
+
+This license covers only the published free edition, its included examples
+and documentation. No rights to other editions, private tests, trademarks
+or separate products are granted. This is source-available software.
+No warranty, support or updates are promised. To the extent permitted by
+law the materials are provided as is, without warranties or liability for
+damages. Mandatory rights remain unaffected. Keep backups and independently
+review results before acting. AI assisted with code, tests and documentation.

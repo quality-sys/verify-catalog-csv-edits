@@ -1,0 +1,38 @@
+name: "Technical help or feature request"
+description: "Report an installation issue, unexpected behavior or missing capability."
+title: "[Support] Technical help or feature request"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue and your GitHub username will be public. Never include catalog data, identifiers, hashes, screenshots, receipts, contact details or attachments. Use synthetic examples only. Describe what happened and what you expected.
+  - type: dropdown
+    id: type
+    attributes:
+      label: "Topic"
+      options:
+        - "Installation"
+        - "Running the checker"
+        - "Unexpected decision"
+        - "Feature request"
+        - "Documentation"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: "Platform"
+      options:
+        - "Windows"
+        - "macOS"
+        - "Linux"
+        - "Other or unspecified"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "Question or reproduction steps using invented values only"
+      description: "Do not attach files or paste a real report."
+    validations:
+      required: true

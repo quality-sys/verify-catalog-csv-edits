@@ -1,0 +1,31 @@
+name: "Larger catalog interest"
+description: "Optional feedback on higher limits. No order or payment."
+title: "[Interest] Larger catalog interest"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue and your GitHub username will be public. Never include catalog data, identifiers, hashes, screenshots, receipts, contact details or attachments. The proposed edition is unavailable. This is voluntary and nonbinding. No checkout, purchase or mailing list.
+  - type: dropdown
+    id: volume
+    attributes:
+      label: "Largest file in a typical check"
+      options:
+        - "101 to 1,000 rows"
+        - "1,001 to 5,000 rows"
+        - "5,001 to 25,000 rows"
+        - "Over 25,000 rows"
+        - "Prefer not to say"
+    validations:
+      required: true
+  - type: dropdown
+    id: decision
+    attributes:
+      label: "If a local 25,000-row edition were offered at USD 29 once, would you consider it?"
+      options:
+        - "Yes, for an existing workflow"
+        - "Possibly, evaluating options"
+        - "No, I only need a larger free limit"
+        - "Unsure"
+    validations:
+      required: true

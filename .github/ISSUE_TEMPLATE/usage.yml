@@ -1,0 +1,54 @@
+name: "Report a local run"
+description: "Optional usage feedback, including a first or repeat agent run."
+title: "[Usage] Report a local run"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue and your GitHub username will be public. Never include catalog data, identifiers, hashes, screenshots, receipts, contact details or attachments. Only post at your own initiative. A usage report is not a support ticket.
+  - type: dropdown
+    id: runner
+    attributes:
+      label: "What used the checker?"
+      options:
+        - "An agent chose and ran it"
+        - "An agent ran it at my direction"
+        - "An automated script or CI"
+        - "I ran the CLI manually"
+        - "Installed only"
+    validations:
+      required: true
+  - type: dropdown
+    id: discovery
+    attributes:
+      label: "How was it discovered?"
+      options:
+        - "Agent search or recommendation"
+        - "Skills directory or CLI"
+        - "GitHub"
+        - "Other or unknown"
+    validations:
+      required: true
+  - type: dropdown
+    id: work
+    attributes:
+      label: "What did you try?"
+      options:
+        - "Bundled example only"
+        - "One independent check"
+        - "Independent checks on multiple occasions"
+        - "No comparison yet"
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: "Outcome"
+      options:
+        - "MATCH"
+        - "REJECT"
+        - "UNVERIFIED"
+        - "Could not run"
+        - "No run yet"
+    validations:
+      required: true

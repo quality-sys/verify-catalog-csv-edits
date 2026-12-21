@@ -1,0 +1,66 @@
+{
+  "name": "Catalog Edit Check",
+  "version": "1.0",
+  "edition": "Free",
+  "AI_assisted": true,
+  "price_usd": 0,
+  "scope": "Local use by operators and their agents including internal commercial work. See LICENSE.txt.",
+  "purpose": "Verify a complete proposed CSV against an independent exact edit list and original export. No store operations.",
+  "requires": "Python 3.9+ standard library. Tested with Python 3.14.2.",
+  "command": [
+    "python",
+    "-I",
+    "-B",
+    "-S",
+    "scripts/catalog_check.py",
+    "BEFORE",
+    "APPROVAL",
+    "CANDIDATE",
+    "KEY"
+  ],
+  "optional": "--allow-reorder",
+  "approval_header": [
+    "id",
+    "field",
+    "old",
+    "new"
+  ],
+  "limits_per_file": {
+    "bytes": 8388608,
+    "rows": 100,
+    "cells": 500000,
+    "columns": 100
+  },
+  "stdout": "one JSON object. Record and column positions start at one, including the header.",
+  "exit": {
+    "0": "MATCH",
+    "1": "REJECT",
+    "2": "UNVERIFIED"
+  },
+  "decision": "Only successful comparisons with MATCH and verified input digests support review. No authority to deploy. Hold on error or unknown result.",
+  "exclusions": [
+    "partial updates",
+    "key edits",
+    "workbooks",
+    "semantic or store validation"
+  ],
+  "privacy": "No call home. Output includes file hashes, positions and counts.",
+  "csv": {
+    "encoding": "UTF-8",
+    "leading_bom_allowed": true,
+    "delimiter": ",",
+    "quote": "\"",
+    "doublequote": true,
+    "header": true,
+    "min_data_rows": 1,
+    "comparison": "exact parsed strings",
+    "key": "one immutable export column"
+  },
+  "approval_columns": [
+    "id",
+    "field",
+    "old",
+    "new"
+  ],
+  "output_schema": "result.schema.json"
+}

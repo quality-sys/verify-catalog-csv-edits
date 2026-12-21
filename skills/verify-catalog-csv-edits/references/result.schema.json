@@ -1,0 +1,359 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Catalog Edit Check - Free CLI comparison receipt",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": "1.0"
+        },
+        "edition": {
+          "const": "Free"
+        },
+        "key_column": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "allow_reorder": {
+          "type": "boolean"
+        },
+        "sha256": {
+          "type": "object",
+          "properties": {
+            "before": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "approval": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "candidate": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "before",
+            "approval",
+            "candidate"
+          ],
+          "additionalProperties": false
+        },
+        "status": {
+          "enum": [
+            "MATCH",
+            "REJECT"
+          ]
+        },
+        "rows_before": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "rows_candidate": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "approved": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "matched": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "counts": {
+          "type": "object",
+          "properties": {
+            "SCHEMA_CHANGED": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "LOST_ROW": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "EXTRA_ROW": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "ROW_MOVED": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "WRONG_VALUE": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "MISSED": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "UNAPPROVED": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "examples": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "enum": [
+                  "SCHEMA_CHANGED",
+                  "LOST_ROW",
+                  "EXTRA_ROW",
+                  "ROW_MOVED",
+                  "WRONG_VALUE",
+                  "MISSED",
+                  "UNAPPROVED"
+                ]
+              },
+              "before": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 101
+              },
+              "candidate": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 101
+              },
+              "approval": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 101
+              },
+              "column": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "code"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "version",
+        "edition",
+        "key_column",
+        "allow_reorder",
+        "sha256",
+        "status",
+        "rows_before",
+        "rows_candidate",
+        "approved",
+        "matched",
+        "counts",
+        "examples",
+        "truncated"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": "1.0"
+        },
+        "edition": {
+          "const": "Free"
+        },
+        "key_column": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "allow_reorder": {
+          "type": "boolean"
+        },
+        "sha256": {
+          "type": "object",
+          "properties": {
+            "before": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "approval": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "candidate": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "status": {
+          "const": "UNVERIFIED"
+        },
+        "problem": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "enum": [
+                "USAGE",
+                "NOT_FILE",
+                "BYTE_LIMIT",
+                "UTF8",
+                "CONTROL",
+                "COLUMN_LIMIT",
+                "QUOTING",
+                "HEADERS",
+                "PLAN_HEADER",
+                "KEY_MISSING",
+                "ROW_WIDTH",
+                "ROW_LIMIT",
+                "ROW_OR_CELL_LIMIT",
+                "UNCLEAR_ID",
+                "AMBIGUOUS_ID",
+                "DUPLICATE",
+                "NO_ROWS",
+                "INVALID_TARGET",
+                "STALE_APPROVAL",
+                "NO_CHANGE",
+                "READ_OR_FORMAT"
+              ]
+            },
+            "file": {
+              "enum": [
+                "before",
+                "approval",
+                "candidate",
+                "inputs",
+                "arguments"
+              ]
+            },
+            "action": {
+              "type": "string",
+              "minLength": 1
+            },
+            "record": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 102
+            },
+            "first": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 101
+            },
+            "limit": {
+              "const": 100
+            },
+            "minimum_rows": {
+              "const": 101
+            },
+            "proposed_edition": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "const": "Standard"
+                },
+                "available": {
+                  "const": false
+                },
+                "proposed_usd_once": {
+                  "const": 29
+                },
+                "max_rows": {
+                  "const": 25000
+                },
+                "max_columns": {
+                  "const": 100
+                },
+                "max_bytes": {
+                  "const": 8388608
+                },
+                "max_cells": {
+                  "const": 500000
+                },
+                "same_checks": {
+                  "const": true
+                }
+              },
+              "required": [
+                "name",
+                "available",
+                "proposed_usd_once",
+                "max_rows",
+                "max_columns",
+                "max_bytes",
+                "max_cells",
+                "same_checks"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "code",
+            "file",
+            "action"
+          ],
+          "additionalProperties": false,
+          "if": {
+            "properties": {
+              "code": {
+                "const": "ROW_LIMIT"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "record",
+              "limit",
+              "minimum_rows",
+              "proposed_edition"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "proposed_edition"
+              ]
+            }
+          }
+        }
+      },
+      "required": [
+        "status",
+        "problem"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

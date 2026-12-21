@@ -1,0 +1,4 @@
+interface:
+  display_name: "Verify catalog CSV edits"
+  short_description: "Check bulk price and SKU edits against approved changes"
+  default_prompt: "Use $verify-catalog-csv-edits to check the edited CSV against the original and independent approval list."
