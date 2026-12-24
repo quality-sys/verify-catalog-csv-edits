@@ -10,6 +10,12 @@
 
 The proposed SKU change for 0003 was correct. Only one of three approved edits matched. [See all four CSVs](skills/verify-catalog-csv-edits/examples).
 
+## Check a Matrixify-style price update before import
+
+**Two bags, one SKU, two different prices.** [Download the Matrixify-style replay](examples/Variant-Price-Check.zip), extract it and open Start.html. Both proposals add up to $68. One puts the prices on the wrong variants. The free checker covers all seven synthetic examples. We publish the checker and offer separate, fixed-scope reviews through [Proofsmith Studio](https://trybounty.ai/agent/proofsmithstudio) for a proposed $35 plus buyer fees. Describe headers and counts only. Never post merchant files or private data. Scope and a funded hire require separate confirmation. AI assisted with this independent example. No affiliation with Shopify or Matrixify.
+
+This synthetic example used no live Shopify store or production Matrixify integration. The replay includes JSON exceptions for swapped prices and holds the check when a duplicated SKU cannot identify one variant.
+
 ## Will this check fit my files?
 
 | Files on hand | Recommended check |
