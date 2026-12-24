@@ -48,7 +48,7 @@ if __name__ == "__main__":
         limit = verify([*files, "id"], 2, "UNVERIFIED")["problem"]
         assert limit["code"] == "ROW_LIMIT" and limit["minimum_rows"] == 101
         assert limit["limit"] == 100 and limit["file"] == "candidate"
-        assert limit["proposed_edition"]["available"] is False
+        assert limit["proposed_edition"]["available"] is True
 
         demo = root.parent / "examples"
         for name in ("correct", "swapped"):

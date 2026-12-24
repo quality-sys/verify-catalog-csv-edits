@@ -4,6 +4,44 @@
   "edition": "Free",
   "AI_assisted": true,
   "price_usd": 0,
+  "larger_file_option": {
+    "edition": "Standard",
+    "minimum_usd_once": 29,
+    "product_page": "https://keepsakeshuffle.itch.io/catalog-edit-check",
+    "operator_decision_required": true,
+    "offline_limits_per_file": {
+      "rows": 25000,
+      "cells": 500000,
+      "columns": 100,
+      "bytes": 8388608
+    },
+    "availability": "At release. Confirm price and availability on the listing before purchase.",
+    "automatic_purchase": false,
+    "use_when": "Only if at least one complete input exceeds 100 data rows and all inputs meet the same format rules and every Standard limit. For smaller files Free suffices. Do not split a larger input.",
+    "license": "One operator, offline commercial client work and private agents. No redistribution or hosted service. See LICENSE.txt.",
+    "after_authorized_purchase": {
+      "download": "Catalog-Edit-Check-Standard.zip",
+      "setup": "Extract privately and run from the extracted folder. Verify inputs before relying on the result.",
+      "requires": "Python 3 standard library. Tested 3.14.2",
+      "test": [
+        "python",
+        "-B",
+        "self_test.py"
+      ],
+      "command": [
+        "python",
+        "-B",
+        "catalog_check.py",
+        "BEFORE",
+        "APPROVAL",
+        "CANDIDATE",
+        "KEY"
+      ],
+      "contract": "interface.json",
+      "example": "integrate.py",
+      "decision": "Only successful comparisons with MATCH and verified input digests support review. No authority to deploy. Hold on error or unknown result."
+    }
+  },
   "scope": "Local use by operators and their agents including internal commercial work. See LICENSE.txt.",
   "purpose": "Verify a complete proposed CSV against an independent exact edit list and original export. No store operations.",
   "requires": "Python 3.9+ standard library. Tested with Python 3.14.2.",
@@ -62,5 +100,16 @@
     "old",
     "new"
   ],
-  "output_schema": "result.schema.json"
+  "output_schema": "result.schema.json",
+  "installation": {
+    "method": "Review and extract the repository ZIP or clone it. Run locally with the Python standard library.",
+    "cwd": "skills/verify-catalog-csv-edits",
+    "test": [
+      "python",
+      "-I",
+      "-B",
+      "-S",
+      "scripts/self_test.py"
+    ]
+  }
 }

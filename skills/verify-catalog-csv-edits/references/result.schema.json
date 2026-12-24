@@ -285,7 +285,7 @@
                   "const": "Standard"
                 },
                 "available": {
-                  "const": false
+                  "type": "boolean"
                 },
                 "proposed_usd_once": {
                   "const": 29

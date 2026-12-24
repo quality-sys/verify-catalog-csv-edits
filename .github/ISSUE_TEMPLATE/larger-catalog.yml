@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        This issue and your GitHub username will be public. Never include catalog data, identifiers, hashes, screenshots, receipts, contact details or attachments. The proposed edition is unavailable. This is voluntary and nonbinding. No checkout, purchase or mailing list.
+        This issue and your GitHub username will be public. Never include catalog data, identifiers, hashes, screenshots, receipts, contact details or attachments. Use the README for current editions. This public form is voluntary and cannot start an order or mailing list.
   - type: dropdown
     id: volume
     attributes:
@@ -21,7 +21,7 @@ body:
   - type: dropdown
     id: decision
     attributes:
-      label: "If a local 25,000-row edition were offered at USD 29 once, would you consider it?"
+      label: "Would a local 25,000-row edition at USD 29 once fit your workflow?"
       options:
         - "Yes, for an existing workflow"
         - "Possibly, evaluating options"

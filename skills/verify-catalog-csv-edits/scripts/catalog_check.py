@@ -87,8 +87,8 @@ def parse(path, role, key, hashes):
         if record - 1 > MAX_ROWS:
             raise Hold("ROW_LIMIT", role, record=record, limit=MAX_ROWS,
                        minimum_rows=record - 1,
-                       action="Hold this batch. Use a full-file check that supports its size.",
-                       proposed_edition={"name": "Standard", "available": False,
+                       action="Hold this batch. Use a full-file check that supports its size. See the README for limits and options.",
+                       proposed_edition={"name": "Standard", "available": True,
                                          "proposed_usd_once": 29, "max_rows": 25000,
                                          "max_cells": 500000, "max_columns": 100,
                                          "max_bytes": MAX_BYTES, "same_checks": True})

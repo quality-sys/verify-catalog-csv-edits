@@ -27,6 +27,14 @@ This synthetic example used no live Shopify store or production Matrixify integr
 
 **Free limits** — 100 data rows per file including the approval list, 100 columns and 8 MiB per file. Keep business files local.
 
+### Does any file exceed 100 rows?
+
+If all three files fit, keep using Free. For larger complete files, [Catalog Edit Check Standard on itch.io](https://keepsakeshuffle.itch.io/catalog-edit-check) is US$29 once for one operator and private agents under that operator’s control. The same checks run offline with Python. Each file must fit **all** limits of 25,000 data rows, 500,000 data cells, 100 columns and 8 MiB. At 25,000 rows, allow at most 20 columns. Keep each file intact. If your files exceed those limits, choose another full-file check.
+
+The included Standard CLI has its own interface and error format. The synthetic replay above uses the pinned Free checker. Older Free builds describe availability at release time. A purchase requires the operator’s decision. A paid review by Proofsmith is a separate service.
+
+**After an authorized Standard purchase**, download `Catalog-Edit-Check-Standard.zip` from your itch.io access page and extract it privately. Use Python 3 with the standard library. From the extracted folder run `python -B self_test.py`, then `python -B catalog_check.py before.csv approval.csv candidate.csv variant_id` with your own filenames and immutable key. See the included `interface.json` and `integrate.py`. Require exit 0, MATCH, all approvals matched, no exceptions and the expected input hashes before proceeding to review. Hold on errors. No result authorizes an import.
+
 ## Try the two outcomes
 
 Use Python 3.9+ with the standard library. Tested on Python 3.14.2. Download and extract the repository ZIP or clone it. Review the source. From the repository root run the following commands separately. On Windows, `py -3` can replace `python`.
@@ -67,6 +75,6 @@ For a script or CI job, use the [command contract](skills/verify-catalog-csv-edi
 
 The checker reads the local inputs, writes a JSON receipt to stdout and makes no network requests. No API key, telemetry, spreadsheet app or store access. Hashes and positions can still be sensitive. Keep logs private and review the privacy settings of any agent or installer.
 
-A **proposed $29 one-time Standard edition** would run the same checks on up to 25,000 rows and 500,000 data cells per file, still capped at 100 columns and 8 MiB. It is **not available for purchase**. To express nonbinding interest, choose **Issues → New issue → Larger catalog interest**. For troubleshooting use **Technical help or feature request**. **Report a local run** is optional. Issues and usernames are public. Never post customer information, catalog data, receipts or hashes. Agents need operator authorization to post anything.
+For optional feedback on higher limits, choose **Issues → New issue → Larger catalog interest**. For troubleshooting use **Technical help or feature request**. **Report a local run** is optional. Issues and usernames are public. Never post customer information, catalog data, receipts or hashes. Agents need operator authorization to post anything.
 
 [Free edition license](LICENSE.txt) permits local business use and agents under your control. Source available with limits on redistribution and hosting. Created by KeepsakeShuffle with AI assistance.
