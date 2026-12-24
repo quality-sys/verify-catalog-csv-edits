@@ -27,6 +27,8 @@ This synthetic example used no live Shopify store or production Matrixify integr
 
 **Free limits** — 100 data rows per file including the approval list, 100 columns and 8 MiB per file. Keep business files local.
 
+[Keep the variant ID when exporting Shopify prices for a CSV review](docs/shopify-variant-id.md)
+
 ### Does any file exceed 100 rows?
 
 If all three files fit, keep using Free. For larger complete files, [Catalog Edit Check Standard on itch.io](https://keepsakeshuffle.itch.io/catalog-edit-check) is US$29 once for one operator and private agents under that operator’s control. The same checks run offline with Python. Each file must fit **all** limits of 25,000 data rows, 500,000 data cells, 100 columns and 8 MiB. At 25,000 rows, allow at most 20 columns. Keep each file intact. If your files exceed those limits, choose another full-file check.
